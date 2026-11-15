@@ -514,14 +514,14 @@ img[data-f="cibor"]{object-position:40% 50%}
 .tb small{font-size:.76em;color:var(--mute);line-height:1.2}
 .tb.open{background:var(--stone);border-color:var(--stone)}
 .tb.open small,.tb.call small{color:var(--ink)}
-.tb.call{background:var(--taupe);border-color:var(--taupe)}
+.tb.call{background:#C9A44C;border-color:#C9A44C;animation:mzcall 1.2s ease-in-out infinite}
 .tb.bill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .tb.bill small{color:var(--taupe)}
 .panel:not([hidden]) .tb{animation:fu .6s var(--ease) both;animation-delay:calc(var(--k) * 45ms + 200ms)}
 .legend{display:flex;flex-wrap:wrap;gap:.4em 1.1em;padding:0 1.1em 1em;font-size:.74em;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:.45em}
 .legend i{width:.9em;height:.9em;border-radius:.25em;background:var(--card);border:1px solid var(--line-2)}
-.legend .l-o{background:var(--stone);border-color:var(--stone)}.legend .l-c{background:var(--taupe);border-color:var(--taupe)}.legend .l-b{background:var(--ink);border-color:var(--ink)}
+.legend .l-o{background:var(--stone);border-color:var(--stone)}.legend .l-c{background:#C9A44C;border-color:#C9A44C}.legend .l-b{background:var(--ink);border-color:var(--ink)}
 @container kt (max-width:460px){.tables{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* garson paneli */
 .g-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2.4cqw;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:3cqw;padding:3cqw}
@@ -533,6 +533,9 @@ img[data-f="cibor"]{object-position:40% 50%}
 .g-card.ready{border-color:var(--ink);background:var(--stone)}
 .g-card.ready .g-ic{background:var(--ink);color:var(--paper)}
 .g-card.bill .g-ic{background:var(--taupe)}
+.g-card.call{padding:4cqw;border:2px solid #C9A44C;border-left-width:6px;background:#FFF7DF;color:#1A1A1A;animation:mzcall 1.2s ease-in-out infinite}
+.g-card.call .g-ic{width:12cqw;height:12cqw;background:#C9A44C;color:#1A1A1A}.g-card.call .g-ic svg{width:6cqw;height:6cqw}
+.g-card.call b{font-size:1.35em}.g-card.call small{font-size:.78em;font-weight:600;color:#5A4A1E}
 .g-lab{font-size:.62em;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .g-nav{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;border-top:1px solid var(--line);padding-top:3cqw}
 .g-nav span{text-align:center;font-size:.64em;padding:2cqw 0;border-radius:2cqw;color:var(--mute)}
@@ -827,7 +830,7 @@ footer .logo{color:var(--paper)}
 .wtc b{font-family:var(--f-display);font-size:2.6rem;line-height:1}
 .wtc small{font-size:.95rem;color:var(--mute)}
 .wtc[data-st="open"]{background:var(--stone);border-color:var(--stone)}
-.wtc[data-st="call"]{background:var(--taupe);border-color:var(--taupe)}
+.wtc[data-st="call"]{background:#C9A44C;border-color:#C9A44C;animation:mzcall 1.2s ease-in-out infinite}
 .wtc[data-st="bill"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .wtc[data-st="open"] small,.wtc[data-st="call"] small{color:var(--ink)}
 .wtc[data-st="bill"] small{color:var(--taupe)}
@@ -843,6 +846,15 @@ footer .logo{color:var(--paper)}
 .req .ic svg{width:22px;height:22px}
 .req b{display:block;font-family:var(--f-display);font-size:1.5rem;line-height:1.1}
 .req small{font-size:.9rem;color:var(--mute)}
+.req.call{padding:18px;border:2px solid #C9A44C;border-left-width:8px;background:#FFF7DF;color:#1A1A1A;animation:mzcall 1.2s ease-in-out infinite}
+.req.call .ic{width:60px;height:60px;background:#C9A44C;color:#1A1A1A}.req.call .ic svg{width:28px;height:28px}
+.req.call b{font-size:1.8rem}.req.call small{font-size:1.05rem;font-weight:600;color:#5A4A1E}
+.req.call .d-btn{min-height:48px;font-size:1rem}
+.c-two .d-btn.c-call{grid-column:1/-1}
+.d-btn.c-call{min-height:56px;font-size:1.05rem;font-weight:700;background:#C9A44C;border-color:#C9A44C;color:#1A1A1A}
+.d-btn.c-call.on{background:#1A1A1A;border-color:#1A1A1A;color:#C9A44C}
+@keyframes mzcall{50%{box-shadow:0 0 0 6px rgba(201,164,76,.35)}}
+@media (prefers-reduced-motion:reduce){.req.call,.g-card.call,.tb.call,.wtc[data-st="call"]{animation:none}}
 .w-det{padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
 .w-det ul{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:0;list-style:none}
 .w-det li{display:flex;justify-content:space-between;gap:12px}
@@ -870,7 +882,7 @@ footer .logo{color:var(--paper)}
 .occ span{display:flex;flex-direction:column;justify-content:space-between;min-height:76px;padding:10px 12px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:.82rem;color:var(--mute)}
 .occ span b{font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--ink)}
 .occ span[data-st="open"]{background:var(--stone);border-color:var(--stone);color:var(--ink)}
-.occ span[data-st="call"]{background:var(--taupe);border-color:var(--taupe);color:var(--ink)}
+.occ span[data-st="call"]{background:#C9A44C;border-color:#C9A44C;color:var(--ink)}
 .occ span[data-st="bill"]{background:var(--ink);border-color:var(--ink);color:var(--taupe)}
 .occ span[data-st="bill"] b{color:var(--paper)}
 .pm-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:12px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1368,7 +1380,7 @@ footer .logo{color:var(--paper)}
                   <div class="g-card ready"><span class="g-ic"><svg><use href="#i-check"/></svg></span><div><b>Masa 7</b><small>Adana kebap, 2 ayran</small></div><span class="g-btn">Götür</span></div>
                   <span class="g-lab">İstekler</span>
                   <div class="g-card bill"><span class="g-ic"><svg><use href="#i-bill"/></svg></span><div><b>Masa 2</b><small>Hesap istiyor · 1 dk</small></div><span></span></div>
-                  <div class="g-card"><span class="g-ic"><svg><use href="#i-bell"/></svg></span><div><b>Masa 4</b><small>Garson çağırıyor</small></div><span></span></div>
+                  <div class="g-card call"><span class="g-ic"><svg><use href="#i-bell"/></svg></span><div><b>Masa 4</b><small>Garson çağırıyor</small></div><span></span></div>
                   <div class="g-nav"><span class="on">Siparişler</span><span>Masalar</span><span>Sipariş al</span></div>
                 </div>
               </div>
@@ -1842,7 +1854,7 @@ footer .logo{color:var(--paper)}
         '<div class="c-grid">' + grid + "</div></div>" + cart + "</div>";
     }
     function callBtns(){
-      return B("sm" + (S.call[ME] ? " on" : ""), "call", undefined, '<svg aria-hidden="true"><use href="#i-bell"/></svg>' + (S.call[ME] ? "Garson çağrıldı" : "Garson çağır")) +
+      return B("c-call" + (S.call[ME] ? " on" : ""), "call", undefined, '<svg aria-hidden="true"><use href="#i-bell"/></svg>' + (S.call[ME] ? "Garson çağrıldı" : "Garson çağır")) +
         B("sm" + (S.bill[ME] ? " on" : ""), "bill", undefined, '<svg aria-hidden="true"><use href="#i-bill"/></svg>' + (S.bill[ME] ? "Hesap istendi" : "Hesap iste"));
     }
     function vStatus(){
@@ -1897,14 +1909,14 @@ footer .logo{color:var(--paper)}
         reqs += '<div class="req ready"><span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Masa ' + o.table + ' hazır</b><small>' + o.lines.map(function(l){ return l.n + "× " + item(l.id).name; }).join(", ") + "</small></div>" + B("pri sm", "deliver", o.id, "Götür") + "</div>";
       });
       TABLES.forEach(function(t){
-        if (S.call[t]) reqs += '<div class="req"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>Masa ' + t + '</b><small>Garson çağırıyor</small></div>' + B("sm", "ack", t, "Geldim") + "</div>";
+        if (S.call[t]) reqs += '<div class="req call"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>Masa ' + t + '</b><small>Garson çağırıyor</small></div>' + B("sm", "ack", t, "Geldim") + "</div>";
         if (S.bill[t]) reqs += '<div class="req"><span class="ic"><svg aria-hidden="true"><use href="#i-bill"/></svg></span><div><b>Masa ' + t + '</b><small>Hesap istiyor · ' + fmt(tAmount(t)) + "</small></div>" + B("pri sm", "pay", t, "Ödeme alındı") + "</div>";
       });
       var det = tOrders(S.sel).map(function(o){
         return "<ul>" + o.lines.map(function(l){ return "<li><span>" + l.n + "× " + item(l.id).name + "</span><em>" + ST[o.st] + "</em></li>"; }).join("") + "</ul>";
       }).join("") || '<p class="kc-empty">Bu masada açık sipariş yok.</p>';
       return '<div class="w-layout"><section aria-label="Masalar"><h3>Masalar</h3><div class="w-grid">' + grid + '</div>' +
-        '<div class="w-legend"><span><i></i>Boş</span><span><i style="background:var(--stone)"></i>Açık hesap</span><span><i style="background:var(--taupe)"></i>Çağırıyor</span><span><i style="background:var(--ink)"></i>Hesap istiyor</span></div></section>' +
+        '<div class="w-legend"><span><i></i>Boş</span><span><i style="background:var(--stone)"></i>Açık hesap</span><span><i style="background:#C9A44C"></i>Çağırıyor</span><span><i style="background:var(--ink)"></i>Hesap istiyor</span></div></section>' +
         '<aside class="w-side"><h3>İstekler</h3>' + (reqs || '<p class="c-empty">Bekleyen istek yok.</p>') +
         '<div class="w-det"><b>Masa ' + S.sel + " · " + TS[tStat(S.sel)] + (tAmount(S.sel) ? " · " + fmt(tAmount(S.sel)) : "") + "</b>" + det + "</div></aside></div>";
     }
