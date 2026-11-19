@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>15 Dakikalık Ön Gösterim · Mars Zeka</title>
+<meta name="description" content="QR masa siparişini restoranınızda 15 dakikalık ücretsiz bir ön gösterimle tanıtalım. Size uygun gün ve saati seçin.">
+<meta name="theme-color" content="#f8f8f8">
+<link rel="canonical" href="https://marszeka.com/randevu/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0600'/%3E%3Cpath fill='%23f8f8f8' d='M14 46V18h6l12 17 12-17h6v28h-6V28L32 45 20 28v18z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marszeka.com/randevu/">
+<meta property="og:image" content="https://marszeka.com/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Mars Zeka">
+<meta property="og:title" content="Mars Zeka · 15 dakikalık ücretsiz ön gösterim">
+<meta property="og:description" content="15 dakika, restoranınızda, ücretsiz. Size uygun saati seçin.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* marszeka.com ile aynı tasarım dili: kırık beyaz zemin, taş/bej yüzeyler, koyu kahve mürekkep,
+   Cormorant Garamond başlık + Jost gövde. Rezervasyon: Cal.com (Calendly/Cal.com akışı) gömülü;
+   Cal.com bağlantısı girilmemişse aynı akışı taklit eden yerel takvim WhatsApp'a gönderir. */
+:root{
+  --paper:#f8f8f8; --stone:#dddacc; --taupe:#d7c1b1; --ink:#0e0600; --mute:#7d7772;
+  --card:#fdfdfb; --line:#e7e5dd; --line-2:#d3cfbf; --body-2:#4f4944; --ghost:#a39d96;
+  --soft:#efede5; --glass:rgba(248,248,248,.82); --shadow:rgba(14,6,0,.3); --ink-72:rgba(14,6,0,.72); --err:#9b2c1d;
+  --f-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --f-body:"Jost",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --hdr:68px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+em{font-style:italic;font-weight:500;color:var(--mute)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+svg{display:block}
+::selection{background:var(--taupe);color:var(--ink)}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* Üst bar (sitedeki ile aynı) */
+.top{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{height:var(--hdr);display:flex;align-items:center;gap:20px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.7rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:24px;height:24px}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.top-nav a.lnk{text-decoration:none;font-size:.95rem;color:var(--body-2)}
+.top-nav a.lnk:hover{color:var(--ink)}
+
+/* Düğmeler (sitedeki ile aynı) */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:500;font-size:1rem;text-decoration:none;white-space:nowrap;transition:color .5s var(--ease),border-color .5s var(--ease),transform .6s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--ink);border-radius:50% 50% 0 0/40% 40% 0 0;transform:translateY(104%);transition:transform .6s var(--ease),border-radius .6s var(--ease)}
+.btn:hover::before{transform:translateY(0);border-radius:0}
+.btn:hover{color:var(--paper)}
+.btn-p{background:var(--ink);color:var(--paper)}
+.btn-p::before{background:var(--taupe)}
+.btn-p:hover{color:var(--ink);border-color:var(--taupe)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* Giriş */
+.intro{padding-block:clamp(36px,6vw,72px) clamp(24px,3vw,36px)}
+.intro-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,5vw,64px);align-items:end}
+.intro h1{font-size:clamp(3rem,7.4vw,6.2rem);margin-top:18px}
+.intro .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--body-2);max-width:30em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:99px;font-size:.92rem;background:var(--card)}
+.facts svg{width:16px;height:16px}
+
+/* Rezervasyon kartı */
+.book-sec{padding-bottom:clamp(64px,9vw,120px)}
+.book{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 40px 70px -48px var(--shadow);overflow:hidden}
+#cal{min-height:640px}
+.book.cal-on{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.bk{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:600px}
+.bk-side{padding:32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,var(--card),#f6f4ee)}
+.host{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.av svg{width:22px;height:22px}
+.host small{display:block;color:var(--mute);font-size:.85rem}
+.host strong{font-weight:500}
+.bk-side h2{font-size:2.1rem;line-height:1.02}
+.meta{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--body-2);font-size:.97rem}
+.meta li{display:flex;gap:10px;align-items:center}
+.meta svg{width:18px;height:18px;flex:none;stroke:var(--mute);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bk-side p{color:var(--body-2);font-size:.97rem}
+.pick{margin-top:auto;padding:16px;border-radius:18px;border:1px dashed var(--line-2);font-size:.9rem;color:var(--mute)}
+.pick.on{border:0;background:var(--ink);color:var(--taupe)}
+.pick strong{display:block;margin-top:2px;font:600 1.45rem/1.15 var(--f-display);color:var(--paper);text-transform:capitalize}
+.pick button{margin-top:8px;background:none;border:0;padding:0;color:var(--paper);text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+
+.bk-main{padding:32px;display:flex;flex-direction:column}
+.bk-main h3{font-size:1.9rem;margin-bottom:20px}
+.s1{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
+.s1.noslots{grid-template-columns:minmax(0,1fr)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead b{font:600 1.5rem var(--f-display);text-transform:capitalize}
+.nav2{display:flex;gap:6px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);display:grid;place-items:center;transition:background .3s}
+.ib:hover:not(:disabled){background:var(--soft)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.wd{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:6px 0}
+.d{aspect-ratio:1;max-height:56px;width:100%;border:0;border-radius:50%;background:none;font-size:1rem;color:var(--ghost);position:relative;cursor:default;transition:background .25s,color .25s,transform .2s var(--ease)}
+.d.ok{background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+.d.ok:hover{background:var(--stone)}
+.d.ok:active{transform:scale(.93)}
+.d[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.d.today::after{content:"";position:absolute;left:50%;bottom:15%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.tz{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mute)}
+.tz svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.slots h4{margin:6px 0 12px;font-weight:500;font-size:1rem;text-transform:capitalize}
+.slist{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;padding:2px;scrollbar-width:thin}
+.slot{display:flex;gap:6px;animation:in .35s var(--ease) both}
+.slot button{flex:1;min-height:50px;border-radius:14px;font-weight:500;font-size:1rem;transition:all .3s var(--ease)}
+.slot .t{border:1px solid var(--line-2);background:var(--card)}
+.slot .t:hover{border-color:var(--ink)}
+.slot.sel .t{background:var(--mute);border-color:var(--mute);color:var(--paper)}
+.slot .go{display:none;border:0;background:var(--ink);color:var(--paper)}
+.slot.sel .go{display:block}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+.empty{color:var(--mute);font-size:.95rem;padding:18px;border:1px dashed var(--line-2);border-radius:14px;text-align:center}
+
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;margin:-6px 0 8px;color:var(--body-2);font-weight:500}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label,.fld .lbl{font-size:.76rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fld input,.fld textarea{background:var(--card);border:1px solid var(--line-2);border-radius:14px;min-height:50px;padding:10px 14px;width:100%;font-size:16px;transition:border-color .3s}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--ink)}
+.fld .err{display:none;font-size:.84rem;color:var(--err)}
+.fld[data-err] input{border-color:var(--err)}
+.fld[data-err] .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 16px;border:1px solid var(--line-2);border-radius:99px;font-size:.95rem;background:var(--card);transition:all .25s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.fnote{grid-column:1/-1;font-size:.85rem;color:var(--mute)}
+.factions{grid-column:1/-1}
+
+.done{max-width:540px;margin:8px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tick{width:68px;height:68px;border-radius:50%;background:var(--ink);display:grid;place-items:center;animation:pop .5s var(--ease) both}
+.tick svg{width:30px;height:30px;stroke:var(--paper);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .2s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:2.5rem;margin:0}
+.done p{color:var(--body-2)}
+.sum{width:100%;margin:0;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px;font-size:.97rem;background:var(--paper)}
+.sum div{display:flex;gap:12px}
+.sum dt{color:var(--mute);width:92px;flex:none}
+.sum dd{margin:0;font-weight:500}
+.cals{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.cals .btn{flex:1 1 210px}
+.done .btn-p{width:100%}
+.note{font-size:.88rem;color:var(--mute)}
+
+/* Ön gösterimde ne var */
+.sec{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.sec-h{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-h h2{font-size:clamp(2.4rem,5.6vw,4.4rem)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;counter-increment:s;display:flex;flex-direction:column;gap:10px}
+.steps li::before{content:"0" counter(s);font:600 1rem var(--f-display);color:var(--mute);letter-spacing:.1em}
+.steps b{font:600 1.5rem/1.1 var(--f-display)}
+.steps p{color:var(--body-2);font-size:.97rem}
+
+/* SSS (sitedeki ile aynı) */
+.faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,80px);align-items:start}
+.qa{border-bottom:1px solid var(--line-2)}
+.qa:first-child{border-top:1px solid var(--line-2)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;background:none;border:0;text-align:left;font-family:var(--f-display);font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:600;line-height:1.15}
+.pm{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);transition:transform .55s var(--ease),background-color .4s,border-color .4s,color .4s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .55s var(--ease)}
+.qa[data-open] .pm{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:rotate(180deg)}
+.qa[data-open] .pm::after{transform:translate(-50%,-50%) rotate(0deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa[data-open] .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{padding-bottom:22px;color:var(--body-2);max-width:36em}
+
+footer{background:var(--ink);color:var(--taupe);font-size:.92rem}
+footer a{color:var(--paper);text-underline-offset:3px}
+footer .logo{color:var(--paper)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:36px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-bot{border-top:1px solid rgba(215,193,177,.2);padding-block:18px 26px;font-size:.84rem}
+
+@media (max-width:980px){
+  .intro-in{grid-template-columns:1fr;align-items:start}
+  .bk{grid-template-columns:1fr}
+  .bk-side{border-right:0;border-bottom:1px solid var(--line);padding:24px 22px}
+  .bk-side p{display:none}
+  .pick{margin-top:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq-in{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--hdr:60px}
+  .logo{font-size:1.45rem}
+  .top-nav a.lnk{display:none}
+  .book{border-radius:22px}
+  .bk-side{gap:12px}
+  .bk-side h2{font-size:1.8rem}
+  .meta{grid-template-columns:1fr 1fr;font-size:.92rem}
+  .bk-main{padding:22px 16px}
+  .s1{grid-template-columns:1fr;gap:22px}
+  .slist{max-height:none;display:grid;grid-template-columns:1fr 1fr}
+  .slot.sel{grid-column:1/-1}
+  form{grid-template-columns:1fr}
+  .factions .btn{width:100%}
+  .steps{grid-template-columns:1fr}
+  #cal{padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick svg{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="qr" viewBox="0 0 25 25"><path fill="currentColor" d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h3v1h-3zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h2v1h-2zM13 2h4v1h-4zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM12 4h4v1h-4zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h2v1h-2zM13 7h3v1h-3zM1 8h4v1h-4zM6 8h2v1h-2zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h4v1h-4zM20 8h1v1h-1zM22 8h2v1h-2zM1 9h1v1h-1zM3 9h2v1h-2zM7 9h4v1h-4zM12 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM20 9h2v1h-2zM24 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h2v1h-2zM20 10h2v1h-2zM0 11h1v1h-1zM2 11h4v1h-4zM7 11h3v1h-3zM11 11h2v1h-2zM18 11h3v1h-3zM24 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM14 12h1v1h-1zM18 12h1v1h-1zM23 12h1v1h-1zM1 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h2v1h-2zM19 13h1v1h-1zM22 13h3v1h-3zM1 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h3v1h-3zM24 14h1v1h-1zM0 15h5v1h-5zM7 15h2v1h-2zM11 15h3v1h-3zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h4v1h-4zM0 16h3v1h-3zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h10v1h-10zM22 16h3v1h-3zM12 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM23 17h2v1h-2zM0 18h7v1h-7zM10 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM20 19h2v1h-2zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h2v1h-2zM15 20h6v1h-6zM22 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h2v1h-2zM15 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM9 22h2v1h-2zM13 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h4v1h-4zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h2v1h-2zM12 24h1v1h-1zM14 24h3v1h-3zM18 24h2v1h-2zM21 24h1v1h-1zM23 24h1v1h-1z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="Mars Zeka ana sayfa"><svg aria-hidden="true"><use href="#qr"/></svg>Mars Zeka</a>
+    <nav class="top-nav" aria-label="Sayfa">
+      <a class="lnk" href="/#nasil">Nasıl çalışır</a>
+      <a class="lnk" href="/#sss">Sorular</a>
+      <a class="btn btn-sm" data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap intro-in">
+      <div>
+        <p class="eyebrow">15 dakikalık ön gösterim</p>
+        <h1>Restoranında <em>gösterelim.</em></h1>
+      </div>
+      <div>
+        <p class="lead">Masana bir QR koyalım, kendi telefonunla sipariş ver ve siparişin mutfağa düştüğünü gör. Sana uygun gün ve saati seç, biz gelelim.</p>
+        <div class="facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 dakika</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Restoranında</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ücretsiz</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book-sec" aria-label="Randevu al">
+    <div class="wrap">
+      <div class="book">
+        <!-- Cal.com gömülü takvim (AYAR.calLink doluysa) -->
+        <div id="cal" hidden></div>
+
+        <!-- Yerel takvim (Cal.com bağlanana kadar) -->
+        <div class="bk" id="bk">
+          <aside class="bk-side">
+            <div class="host">
+              <div class="av" aria-hidden="true"><svg><use href="#qr"/></svg></div>
+              <div><small>Mars Zeka</small><strong id="hostName">Ege Demirci</strong></div>
+            </div>
+            <h2>QR masa siparişi · 15 dakikalık ön gösterim</h2>
+            <ul class="meta">
+              <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="durText">15 dakika</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Eskişehir</li>
+            </ul>
+            <p>Restoranına geliyoruz. Sistemi kendi masanda, kendi telefonunla deniyorsun. Satış baskısı yok.</p>
+            <div class="pick" id="pick" aria-live="polite">Henüz saat seçilmedi</div>
+          </aside>
+
+          <div class="bk-main">
+            <div id="s1">
+              <h3>Gün ve saat seç</h3>
+              <div class="s1 noslots" id="s1grid">
+                <div>
+                  <div class="calhead">
+                    <b id="monthLbl"></b>
+                    <div class="nav2">
+                      <button class="ib" id="prev" type="button" aria-label="Önceki ay"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+                      <button class="ib" id="next" type="button" aria-label="Sonraki ay"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="grid" id="wd"></div>
+                  <div class="grid" id="days" role="group" aria-label="Takvim"></div>
+                  <div class="tz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>İstanbul saati (GMT+3)</div>
+                </div>
+                <div class="slots" id="slots" hidden>
+                  <h4 id="slotDay"></h4>
+                  <div class="slist" id="slist"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="s2" hidden>
+              <button class="back" type="button" data-back><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Geri</button>
+              <h3>Bilgilerin</h3>
+              <form id="form" novalidate>
+                <div class="fld full"><label for="isletme">İşletme adı</label><input id="isletme" name="isletme" autocomplete="organization" required><span class="err">İşletme adını yaz.</span></div>
+                <div class="fld"><label for="ad">İlgili kişi</label><input id="ad" name="ad" autocomplete="name" required><span class="err">Adını yaz.</span></div>
+                <div class="fld"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required><span class="err">Geçerli bir telefon numarası yaz.</span></div>
+                <div class="fld full"><label for="adres">Adres</label><input id="adres" name="adres" autocomplete="street-address" placeholder="Cadde, no, semt" required><span class="err">Adresi yaz.</span></div>
+                <div class="fld full"><span class="lbl">Masa sayısı (isteğe bağlı)</span>
+                  <div class="chips" role="radiogroup" aria-label="Masa sayısı">
+                    <label><input type="radio" name="masa" value="1–10"><span>1–10</span></label>
+                    <label><input type="radio" name="masa" value="11–25"><span>11–25</span></label>
+                    <label><input type="radio" name="masa" value="26–50"><span>26–50</span></label>
+                    <label><input type="radio" name="masa" value="50+"><span>50+</span></label>
+                  </div>
+                </div>
+                <div class="fld full"><label for="not">Not (isteğe bağlı)</label><textarea id="not" name="not"></textarea></div>
+                <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="factions"><button class="btn btn-p" id="submit" type="submit">Randevuyu onayla<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+                <p class="fnote">Bilgilerin sadece bu randevu için kullanılır.</p>
+              </form>
+            </div>
+
+            <div id="s3" hidden>
+              <div class="done">
+                <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                <h3 id="doneTitle">Son bir adım</h3>
+                <p id="doneText"></p>
+                <dl class="sum" id="sum"></dl>
+                <a class="btn btn-p" id="wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span id="waLbl">WhatsApp'tan gönder</span></a>
+                <div class="cals">
+                  <a class="btn btn-sm" id="gcal" target="_blank" rel="noopener">Google Takvim'e ekle</a>
+                  <button class="btn btn-sm" id="ics" type="button">Apple / Outlook takvimi</button>
+                </div>
+                <p class="note" id="doneNote"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><p class="eyebrow">15 dakikada</p><h2>Ön gösterimde <em>neler var?</em></h2></div>
+      <ol class="steps">
+        <li><b>QR'ı okut</b><p>Masadaki QR'ı telefon kamerasıyla okut. Uygulama indirmeden menü açılır.</p></li>
+        <li><b>Menüden seç</b><p>Fotoğraflı menüden ürünleri seç, siparişi ver.</p></li>
+        <li><b>Mutfağa düşsün</b><p>Sipariş anında mutfağın ekranına düşer, hazırlanma süresi görünür.</p></li>
+        <li><b>Hesap en sonda</b><p>Ödeme her zamanki gibi. Hesap en sonda garsona ya da kasaya.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap faq-in">
+      <div class="sec-h"><p class="eyebrow">SSS</p><h2>Sorular</h2></div>
+      <div class="faq">
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Ön gösterim ücretli mi?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Hayır. Ön gösterim ücretsiz ve herhangi bir taahhüt istemiyor.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Ne kadar sürer?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Yaklaşık 15 dakika. Yoğun saatlerin dışında, sana uygun bir zamanda geliyoruz.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Saati değiştirmem gerekirse?<span class="pm" aria-hidden="true"></span></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>WhatsApp'tan yazman yeterli, yeni bir saat ayarlarız.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="logo" href="/"><svg aria-hidden="true"><use href="#qr"/></svg>Mars Zeka</a>
+    <div class="foot-links">
+      <a href="tel:+905443036441">0544 303 64 41</a>
+      <a data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/">marszeka.com</a>
+    </div>
+  </div>
+  <div class="wrap foot-bot">© 2026 Mars Zeka. Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+/* =========================  AYARLAR  =========================
+   Cal.com hesabı açınca calLink'i doldur (ör. "marszeka/demo").
+   Doluysa Cal.com takvimi çıkar: gerçek müsaitlik, çakışma engeli,
+   sana ve müşteriye otomatik onay + hatırlatma maili.
+   Boşsa aşağıdaki saatlerle yerel takvim çalışır ve randevu WhatsApp'a gelir. */
+const AYAR = {
+  calLink: "marszeka/demo",
+  kisi: "Ege Demirci",
+  whatsapp: "905443036441",
+  site: "marszeka.com",
+  sureDk: 15, aralikDk: 30, kacGunIleri: 21, enAzSaatOnce: 3,
+  saatler: { // 0=Pazar 1=Pzt ... 6=Cmt
+    1: [["10:00","12:00"],["14:30","17:30"]], 2: [["10:00","12:00"],["14:30","17:30"]],
+    3: [["10:00","12:00"],["14:30","17:30"]], 4: [["10:00","12:00"],["14:30","17:30"]],
+    5: [["10:00","12:00"],["14:30","17:30"]], 6: [["10:00","12:30"]]
+  },
+  kapaliGunler: ["2026-12-31","2027-01-01"]
+};
+/* ============================================================ */
+const $ = s => document.querySelector(s);
+const P = new URLSearchParams(location.search);
+
+/* SSS */
+document.querySelectorAll(".qa button").forEach(b=>b.addEventListener("click",()=>{
+  const q=b.closest(".qa"), o=!q.hasAttribute("data-open");
+  q.toggleAttribute("data-open",o); b.setAttribute("aria-expanded",o);
+}));
+
+/* ---------- Cal.com ---------- */
+if (AYAR.calLink){
+  $("#bk").hidden = true; $("#cal").hidden = false; $(".book").classList.add("cal-on");
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "demo", { origin: "https://cal.com" });
+  const cfg = { layout: "month_view", theme: "light" };
+  if (P.get("isletme")) cfg.isletme = P.get("isletme");   // Cal.com'da "isletme" kimlikli soru varsa dolu gelir
+  Cal.ns.demo("inline", { elementOrSelector: "#cal", calLink: AYAR.calLink, config: cfg });
+  Cal.ns.demo("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view",
+    cssVarsPerTheme: { light: { "cal-brand": "#0e0600", "cal-brand-emphasis": "#3a2f27", "cal-brand-text": "#f8f8f8",
+      "cal-bg": "#fdfdfb", "cal-bg-muted": "#efede5", "cal-border": "#e7e5dd", "cal-text": "#0e0600" } } });
+} else {
+  initLocal();
+}
+
+/* ---------- Yerel takvim ---------- */
+function initLocal(){
+const TZ="Europe/Istanbul", OFF=3*3600e3;
+const pad=n=>String(n).padStart(2,"0");
+const fmt=o=>new Intl.DateTimeFormat("tr-TR",{timeZone:TZ,...o});
+const fDay=fmt({weekday:"long",day:"numeric",month:"long"});
+const fDayY=fmt({weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const fTime=fmt({hour:"2-digit",minute:"2-digit",hour12:false});
+const fMonth=new Intl.DateTimeFormat("tr-TR",{month:"long",year:"numeric",timeZone:"UTC"});
+const n0=new Date(Date.now()+OFF), T={y:n0.getUTCFullYear(),m:n0.getUTCMonth(),d:n0.getUTCDate()};
+const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const lastMs=Date.UTC(T.y,T.m,T.d+AYAR.kacGunIleri);
+
+function slotsFor(y,m,d){
+  const ms0=Date.UTC(y,m,d);
+  if(ms0<Date.UTC(T.y,T.m,T.d)||ms0>lastMs||AYAR.kapaliGunler.includes(key(y,m,d))) return [];
+  const min=Date.now()+AYAR.enAzSaatOnce*3600e3, out=[];
+  for(const [a,b] of AYAR.saatler[new Date(ms0).getUTCDay()]||[]){
+    const [ah,am]=a.split(":").map(Number),[bh,bm]=b.split(":").map(Number);
+    for(let t=ah*60+am;t+AYAR.sureDk<=bh*60+bm;t+=AYAR.aralikDk){const ms=Date.UTC(y,m,d,0,t)-OFF; if(ms>=min) out.push(ms);}
+  }
+  return out;
+}
+const S={y:T.y,m:T.m,day:null,slot:null};
+$("#wd").innerHTML=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(w=>`<div class="wd">${w}</div>`).join("");
+
+function renderCal(){
+  const {y,m}=S; $("#monthLbl").textContent=fMonth.format(new Date(Date.UTC(y,m,1)));
+  const st=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7, n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  let h="<span></span>".repeat(st);
+  for(let d=1;d<=n;d++){
+    const k=key(y,m,d), ok=slotsFor(y,m,d).length>0, td=y===T.y&&m===T.m&&d===T.d;
+    h+=`<button type="button" class="d${ok?" ok":""}${td?" today":""}" data-k="${k}" ${ok?"":"disabled"} aria-pressed="${S.day===k}" aria-label="${fDay.format(new Date(Date.UTC(y,m,d,9)))}${ok?"":", müsait değil"}">${d}</button>`;
+  }
+  $("#days").innerHTML=h;
+  $("#prev").disabled=y===T.y&&m===T.m;
+  const lm=new Date(lastMs); $("#next").disabled=y>lm.getUTCFullYear()||(y===lm.getUTCFullYear()&&m>=lm.getUTCMonth());
+}
+function renderSlots(){
+  $("#s1grid").classList.toggle("noslots",!S.day);
+  if(!S.day){$("#slots").hidden=true;return;}
+  const [y,m,d]=S.day.split("-").map(Number), list=slotsFor(y,m-1,d);
+  $("#slots").hidden=false; $("#slotDay").textContent=fDay.format(new Date(Date.UTC(y,m-1,d,9)));
+  $("#slist").innerHTML=list.length?list.map((ms,i)=>`<div class="slot${S.slot===ms?" sel":""}" style="animation-delay:${i*25}ms"><button type="button" class="t" data-ms="${ms}">${fTime.format(ms)}</button><button type="button" class="go" data-go="${ms}" aria-label="${fTime.format(ms)} ile devam et">İleri</button></div>`).join(""):`<div class="empty">Bu gün için boş saat kalmadı.</div>`;
+}
+function renderPick(){
+  const el=$("#pick");
+  if(!S.slot){el.className="pick";el.textContent="Henüz saat seçilmedi";return;}
+  el.className="pick on";
+  el.innerHTML=`Seçilen zaman<strong>${fDay.format(S.slot)}, ${fTime.format(S.slot)}</strong>${$("#s2").hidden?"":`<button type="button" data-back>Değiştir</button>`}`;
+}
+function toStep(n){
+  ["#s1","#s2","#s3"].forEach((s,i)=>$(s).hidden=i!==n-1); renderPick();
+  if(n===2) setTimeout(()=>$($("#isletme").value?"#ad":"#isletme").focus({preventScroll:true}),60);
+  $(".book").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#days").addEventListener("click",e=>{const b=e.target.closest(".d.ok");if(!b)return;S.day=b.dataset.k;S.slot=null;renderCal();renderSlots();renderPick();
+  if(matchMedia("(max-width:640px)").matches) $("#slots").scrollIntoView({behavior:"smooth",block:"start"});});
+$("#slist").addEventListener("click",e=>{if(e.target.closest("[data-go]")){toStep(2);return;}
+  const t=e.target.closest("[data-ms]");if(!t)return;S.slot=Number(t.dataset.ms);renderSlots();renderPick();$(`[data-go="${S.slot}"]`)?.focus();});
+$("#prev").onclick=()=>{if(--S.m<0){S.m=11;S.y--}renderCal();};
+$("#next").onclick=()=>{if(++S.m>11){S.m=0;S.y++}renderCal();};
+document.addEventListener("click",e=>{if(e.target.closest("[data-back]"))toStep(1);});
+
+if(P.get("isletme")) $("#isletme").value=P.get("isletme");
+const digits=v=>v.replace(/\D/g,"").replace(/^90/,"").replace(/^0/,"");
+const rules={isletme:v=>v.trim().length>=2,ad:v=>v.trim().length>=2,tel:v=>digits(v).length===10,adres:v=>v.trim().length>=3};
+const check=n=>{const ok=rules[n]($("#"+n).value);$("#"+n).closest(".fld").toggleAttribute("data-err",!ok);$("#"+n).setAttribute("aria-invalid",!ok);return ok;};
+Object.keys(rules).forEach(n=>$("#"+n).addEventListener("blur",()=>{if($("#"+n).value)check(n);}));
+
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const bad=Object.keys(rules).filter(n=>!check(n)); if(bad.length){$("#"+bad[0]).focus();return;}
+  const fd=new FormData(e.target); if(fd.get("botcheck"))return;
+  const d=digits(fd.get("tel"));
+  const R={isletme:fd.get("isletme").trim(),ad:fd.get("ad").trim(),tel:`0${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6,8)} ${d.slice(8)}`,
+    adres:fd.get("adres").trim(),masa:fd.get("masa")||"",not:(fd.get("not")||"").trim(),gun:fDayY.format(S.slot),saat:fTime.format(S.slot),ms:S.slot};
+  done(R);
+});
+
+function done(R){
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("#sum").innerHTML=[["Ne","QR masa siparişi ön gösterimi, "+AYAR.sureDk+" dk"],["Ne zaman",R.gun+", "+R.saat],["Nerede",R.isletme+", "+R.adres],["Kiminle",AYAR.kisi+", Mars Zeka"]]
+    .map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
+  const txt=`Merhaba Ege, 15 dakikalık ön gösterim için randevu almak istiyorum.\n\n🗓 ${R.gun}, ${R.saat}\n🏠 ${R.isletme}\n👤 ${R.ad} · ${R.tel}\n📍 ${R.adres}${R.masa?`\n🍽 Masa: ${R.masa}`:""}${R.not?`\n📝 ${R.not}`:""}`;
+  $("#wa").href=`https://wa.me/${AYAR.whatsapp}?text=${encodeURIComponent(txt)}`;
+  $("#doneText").textContent="Randevunu kesinleştirmek için hazır mesajı WhatsApp'tan gönder.";
+  $("#doneNote").textContent="Mesaj hazır yazılı gelir, sadece Gönder'e basman yeterli. Ege kısa sürede teyit eder.";
+  const z=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const end=R.ms+AYAR.sureDk*60e3, title="Mars Zeka · QR sipariş ön gösterimi", loc=R.isletme+", "+R.adres;
+  const det=`${AYAR.kisi} (Mars Zeka) restoranına gelip QR masa siparişini gösterecek.\nİletişim: wa.me/${AYAR.whatsapp} · ${AYAR.site}`;
+  $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+z(R.ms)+"/"+z(end)+"&details="+encodeURIComponent(det)+"&location="+encodeURIComponent(loc);
+  $("#ics").onclick=()=>{
+    const e2=s=>s.replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/[,;]/g,m=>"\\"+m);
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mars Zeka//Randevu//TR","BEGIN:VEVENT","UID:"+R.ms+"-"+Math.random().toString(36).slice(2)+"@marszeka.com",
+      "DTSTAMP:"+z(Date.now()),"DTSTART:"+z(R.ms),"DTEND:"+z(end),"SUMMARY:"+e2(title),"DESCRIPTION:"+e2(det),"LOCATION:"+e2(loc),
+      "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+e2(title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));a.download="mars-zeka-demo.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  toStep(3);
+  $("#pick").innerHTML=`Randevu<strong>${fDay.format(R.ms)}, ${R.saat}</strong>`;
+}
+
+$("#durText").textContent=AYAR.sureDk+" dakika"; $("#hostName").textContent=AYAR.kisi;
+let fa=null; for(let i=0;i<=AYAR.kacGunIleri&&!fa;i++){const dt=new Date(Date.UTC(T.y,T.m,T.d+i)); if(slotsFor(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate()).length) fa=dt;}
+if(fa){S.y=fa.getUTCFullYear();S.m=fa.getUTCMonth();}
+renderCal(); renderSlots(); renderPick();
+}
+</script>
+</body>
+</html>
