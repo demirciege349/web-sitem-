@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Mars Zeka · Restoran ve Kafeler İçin QR Masa Siparişi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Mars Zeka: restoran ve kafeler için QR masa siparişi. Müşteri masadaki QR'ı okutur, menüden seçer; sipariş anında mutfağa düşer.">
+<meta name="description" content="Mars Zeka: restoran ve kafeler için QR masa siparişi. Menü girişi ve kurulum dahil aylık 1.500 TL veya yıllık 15.000 TL. Demoyu hemen dene.">
 <meta name="theme-color" content="#f8f8f8">
 <link rel="canonical" href="https://marszeka.com/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0600'/%3E%3Cpath fill='%23f8f8f8' d='M14 46V18h6l12 17 12-17h6v28h-6V28L32 45 20 28v18z'/%3E%3C/svg%3E">
@@ -41,7 +41,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--hdr) + 12px)}
-html:not(.lenis){scroll-behavior:smooth}
+@media(prefers-reduced-motion:no-preference){html:not(.lenis){scroll-behavior:smooth}}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
@@ -993,6 +993,41 @@ footer .logo{color:var(--paper)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+ 
+.hero-side{gap:16px}
+@media(max-width:380px){.hero h1{font-size:12vw}}
+.logo,.nav a{white-space:nowrap}
+@media(max-width:520px){.top .top-cta{display:none}}
+@media(min-width:901px) and (max-width:1100px){
+  .top-in{gap:14px}.nav{gap:13px}.nav a[href="#hakkimizda"],.nav a[href="#iletisim"]{display:none}
+  .hero-top{align-items:center}
+}
+.form{container-type:inline-size}
+@container(max-width:460px){
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .c-row{flex-wrap:wrap;gap:8px}
+  .c-txt{flex:1 0 calc(100% - 58px)}
+  .c-txt b{font-size:1.28rem}
+  .c-copy{margin-left:0}
+  .c-card .btn{padding-inline:10px;font-size:.96rem}
+}
+.form .c-note{color:var(--body-2)}
+#paketler .plan-one,#iletisim .form{animation:none}
+.rates{text-decoration:none;font-weight:600;font-size:clamp(1rem,1.3vw,1.16rem);width:fit-content}
+.rates span{color:var(--mute);margin:0 3px}
+.rates:hover{text-decoration:underline}
+.offer{margin-top:-10px;font-size:.96rem;color:var(--body-2)}
+.hero-side .btn{padding-inline:18px}
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tariffs a{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:5px;border:1px solid var(--line-2);padding:16px;border-radius:18px;color:var(--ink)}
+.tariffs a:last-child{background:var(--stone);border-color:transparent}
+.tariffs a:hover{border-color:var(--ink)}
+.tariffs b{font-size:clamp(1.35rem,2.1vw,2rem);font-weight:600;letter-spacing:-.035em}
+.tariffs small{color:var(--body-2);font-size:.9rem}
+.tariffs span{text-decoration:underline;text-underline-offset:4px;font-size:.95rem;font-weight:500}
+.plan-gift .btn{white-space:normal;text-align:center;padding:12px}
+@media(max-width:560px){.tariffs{grid-template-columns:1fr}.tariffs a{gap:2px}.hero-side .btns .btn{min-height:48px}.plan-one{padding:18px}}
+@media(min-width:901px) and (max-width:1150px){.hero-side .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1069,13 +1104,13 @@ footer .logo{color:var(--paper)}
       <a href="#nasil">Nasıl çalışır</a>
       <a href="#ekranlar">Ekranlar</a>
       <a href="#ozellikler">Özellikler</a>
-      <a href="#paketler">Paket</a>
+      <a href="#paketler">Fiyatlar</a>
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#sss">Sorular</a>
       <a href="#iletisim">İletişim</a>
-      <a class="nav-cta" href="/randevu/">15 Dakikalık Ön Gösterim Ayarla</a>
+      <a class="nav-cta" href="#iletisim">Denemeye başvur</a>
     </nav>
-    <a class="btn btn-p btn-sm top-cta" href="/randevu/">Ön Gösterim Ayarla</a>
+    <a class="btn btn-p btn-sm top-cta" href="#iletisim">Denemeye başvur</a>
     <button class="hamb" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
@@ -1091,10 +1126,12 @@ footer .logo{color:var(--paper)}
           <h1><span class="ln"><span style="--d:1">Menü masada.</span></span><span class="ln"><span style="--d:2">Sipariş <em>mutfakta.</em></span></span></h1>
         </div>
         <div class="hero-side">
-          <p class="lead fu" style="--d:3">Müşteri masadaki QR'ı okutur, menüden seçer. Sipariş anında mutfağın ekranına düşer.</p>
+          <p class="lead fu" style="--d:3">Müşterin QR kodu okutur, sipariş doğrudan mutfağa düşer. Menünü gönder, kurulumu biz yapalım.</p>
+          <a class="rates fu" style="--d:3" href="#paketler">Aylık 1.500 TL <span>·</span> Yıllık 15.000 TL ↓</a>
+          <p class="offer fu" style="--d:3">İlk 3 işletmeye 14 gün ücretsiz. Kart gerekmez.</p>
           <div class="btns fu" style="--d:4">
-            <a class="btn btn-p mag" href="/randevu/">15 Dakikalık Ön Gösterim Ayarla<svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <button class="btn mag" type="button" data-try-open>Sistemi Kendin Dene</button>
+            <a class="btn btn-p mag" href="#iletisim">Denemeye başvur<svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <button class="btn mag" type="button" data-try-open>Demoyu dene</button>
           </div>        </div>
       </div>
 
@@ -1501,12 +1538,15 @@ footer .logo{color:var(--paper)}
   <!-- ============ PAKET ============ -->
   <section class="sec" id="paketler" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h rv"><p class="eyebrow">Paket</p><h2>Tek paket. <em>Her şey dahil.</em></h2></div>
+      <div class="sec-h rv"><p class="eyebrow">Fiyatlar</p><h2>Tek paket. <em>Her şey dahil.</em></h2></div>
       <div class="plan-one rv">
         <div class="plan-main">
           <h3>Mars Zeka Tam Paket</h3>
-          <p>Masa siparişinden mutfağa, garsondan işletme raporuna kadar sistemin tamamı.</p>
-          <p class="plan-price">Fiyat için iletişime geç</p>
+          <p>Her iki ödeme seçeneğine de kurulum, menü girişi ve masa QR kodları dahil.</p>
+          <div class="tariffs">
+            <a href="#iletisim" data-plan="monthly"><span>Aylık ↓</span><b>1.500 TL</b><small>Her ay ödeme</small></a>
+            <a href="#iletisim" data-plan="annual"><span>Yıllık ↓</span><b>15.000 TL</b><small>Ayda 1.250 TL’ye gelir</small></a>
+          </div>
           <ul class="ticks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>QR ile masa siparişi</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fotoğraflı menü, tahmini süre ve kalori</li>
@@ -1517,13 +1557,14 @@ footer .logo{color:var(--paper)}
           </ul>
         </div>
         <div class="plan-gift">
-          <p class="eyebrow">Hediye</p>
-          <h3>Paketi alana profesyonel tasarım web sitesi ücretsiz.</h3>
-          <p>İşletmen için hazırlanan web sitesi pakete dahildir. Kapsam ve teslim süreci görüşmede netleşir.</p>
-          <a class="btn" href="#iletisim" data-plan="Tam paket (ücretsiz web sitesi dahil)">Teklif Al</a>
+          <p class="eyebrow">İlk 3 işletmeye özel</p>
+          <h3>14 gün ücretsiz dene.</h3>
+          <p>Örnek menüyle masadan mutfağa sipariş akışını işletmende dene. Kredi kartı gerekmez. Deneme sonunda otomatik ödeme alınmaz.</p>
+          <p>Ücretli pakete geçtiğinde menünün tamamını giriyoruz. İşletmene özel web sitesi de hediyemiz.</p>
+          <a class="btn" href="#iletisim" data-plan="trial">Ücretsiz denemeye başvur</a>
         </div>
       </div>
-      <p class="plans-note">Kesin kapsam ve fiyat, işletmenle görüşmede netleşir.</p>
+      <p class="plans-note">Yıllık ödemeyle 12 aylık kullanımda 3.000 TL tasarruf edersin.</p>
     </div>
   </section>
 
@@ -1533,7 +1574,7 @@ footer .logo{color:var(--paper)}
       <div class="sec-h rv"><p class="eyebrow">Biz kimiz?</p><h2>Restoranın ritmini bozmadan <em>dijitale taşıyoruz.</em></h2></div>
       <div class="about-grid">
         <div class="about-txt rv">
-          <p class="about-lead">Teknoloji sade olunca garson de müşteri de ilk dakikada anlar.</p>
+          <p class="about-lead">Teknoloji sade olunca garson da müşteri de ilk dakikada anlar.</p>
           <p>Mars Zeka, restoran ve kafelerin sipariş düzenini dijitalleştirmeyi kolaylaştıran, teknoloji odaklı bir markadır. Amacımız karmaşık bir yazılım değil; masadan mutfağa, mutfaktan garsona giden akışı sadeleştiren bir araç sunmaktır.</p>
           <p>Uygulama indirtmiyoruz. Müşteri QR'ı okutur, personel kendi ekranından izler. Kullanıcı deneyimini, işletmenin günlük işini yavaşlatmayan bir detay olarak görüyoruz.</p>
         </div>
@@ -1557,7 +1598,7 @@ footer .logo{color:var(--paper)}
       <div class="support rv">
         <div><h3>Kurulum ve destek</h3><p>Sistemi önce kendin dene. Sorularını telefonla, WhatsApp'tan ya da e-postayla sor.</p></div>
         <div class="btns">
-          <button class="btn btn-sm" type="button" data-try-open>Sistemi Kendin Dene</button>
+          <button class="btn btn-sm" type="button" data-try-open>Demoyu dene</button>
           <a class="btn btn-sm" href="tel:+905443036441">Ara</a>
           <a class="btn btn-sm btn-p" data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener">WhatsApp</a>
         </div>
@@ -1584,23 +1625,24 @@ footer .logo{color:var(--paper)}
     <div class="wrap cta-in">
       <div class="cta-side">
         <span class="eyebrow rv" style="color:var(--ink-72)">İletişim</span>
-        <h2 class="rv">Restoranında <em>deneyelim.</em></h2>
-        <p class="rv">Menünü kuralım, masalarına QR'ları hazırlayalım. Ara ya da WhatsApp'tan yaz.</p>
+        <h2 class="rv">Menünü <em>gönder.</em></h2>
+        <p class="rv">WhatsApp’tan işletme adını yaz, menünün fotoğrafını veya PDF’ini sohbete ekle. Deneme kontenjanını mesajla teyit edip örnek menünü ve masa QR kodlarını hazırlayalım.</p>
       </div>
       <form class="c-card form rv" id="contactForm" novalidate aria-labelledby="formTitle">
-        <h3 id="formTitle" style="font-size:1.9rem">Demo talep et</h3>
+        <h3 id="formTitle" style="font-size:1.9rem">İşletmen için başvur</h3>
         <div class="row2">
-          <div class="fld"><label for="f-biz">İşletme adı</label><input id="f-biz" name="biz" type="text" autocomplete="organization" required aria-describedby="e-biz"><span class="err" id="e-biz">İşletme adını yaz.</span></div>
-          <div class="fld"><label for="f-name">İlgili kişi</label><input id="f-name" name="person" type="text" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name">Adını yaz.</span></div>
+          <div class="fld"><label for="f-biz">İşletme adı</label><input id="f-biz" name="biz" maxlength="100" type="text" autocomplete="organization" required aria-describedby="e-biz"><span class="err" id="e-biz">İşletme adını yaz.</span></div>
+          <div class="fld"><label for="f-plan">Tercihin</label><select id="f-plan" name="plan">
+            <option value="trial">14 gün ücretsiz deneme</option>
+            <option value="monthly">Aylık · 1.500 TL</option>
+            <option value="annual">Yıllık · 15.000 TL</option>
+          </select></div>
         </div>
-        <div class="row2">
-          <div class="fld"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required aria-describedby="e-tel"><span class="err" id="e-tel">Geçerli bir telefon numarası yaz.</span></div>
-          <div class="fld"><label for="f-type">İşletme türü</label><select id="f-type" name="type" required aria-describedby="e-type"><option value="">Seç</option><option>Restoran</option><option>Kafe</option><option>Pastane / tatlıcı</option><option>Fast food</option><option>Diğer</option></select><span class="err" id="e-type">İşletme türünü seç.</span></div>
-        </div>
-        <div class="fld"><label for="f-msg">Mesaj (isteğe bağlı)</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
-        <button class="btn btn-p" type="submit"><svg class="ar" aria-hidden="true"><use href="#i-chat"/></svg>Gönder</button>
+        <p class="c-note">Ücretsiz deneme ilk 3 işletme için geçerli. Kart gerekmez. Yıllık veya aylık paketi seçtiğinde de bu formdan ödeme alınmaz.</p>
+        <div class="fld"><label for="f-msg">Mesaj (isteğe bağlı)</label><textarea id="f-msg" name="msg" maxlength="500" rows="2"></textarea></div>
+        <button class="btn btn-p" type="submit"><svg class="ar" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp’ta devam et</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <p class="c-note">Gönder'e basınca WhatsApp, bilgilerinle hazırlanmış bir mesajla açılır; mesaj orada senin onayınla gider. Bu form bir sunucuya kayıt yapmaz.</p>
+        <p class="c-note">Hazır mesajı WhatsApp’ta göndererek başvurunu tamamla. Menü dosyanı aynı sohbette paylaşabilirsin.</p>
         <div class="c-row">
           <span class="c-ic"><svg aria-hidden="true"><use href="#i-call"/></svg></span>
           <span class="c-txt"><small>Telefon</small><b id="telTxt">0544 303 64 41</b></span>
@@ -1624,13 +1666,13 @@ footer .logo{color:var(--paper)}
         <p>Restoran ve kafeler için QR masa siparişi sistemi.</p>
       </div>
       <div><h2>Ürün</h2><ul>
-        <li><a href="#nasil">Nasıl çalışır</a></li><li><a href="#ekranlar">Ekranlar</a></li><li><a href="#ozellikler">Özellikler</a></li><li><a href="#paketler">Paket</a></li>
+        <li><a href="#nasil">Nasıl çalışır</a></li><li><a href="#ekranlar">Ekranlar</a></li><li><a href="#ozellikler">Özellikler</a></li><li><a href="#paketler">Fiyatlar</a></li>
       </ul></div>
       <div><h2>Şirket</h2><ul>
         <li><a href="#neden">Neden Mars Zeka</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#guven">Destek</a></li><li><a href="#sss">Sorular</a></li>
       </ul></div>
       <div><h2>İletişim</h2><ul>
-        <li><a href="tel:+905443036441">0544 303 64 41</a></li><li><a data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:demirciege349@gmail.com">demirciege349@gmail.com</a></li><li><a href="/randevu/">Ön gösterim ayarla</a></li>
+        <li><a href="tel:+905443036441">0544 303 64 41</a></li><li><a data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:demirciege349@gmail.com">demirciege349@gmail.com</a></li><li><a href="#iletisim">Ön gösterim ayarla</a></li>
       </ul></div>
     </div>
     <div class="foot-bot"><span>© 2026 Mars Zeka. Tüm hakları saklıdır.</span><span>Demo ekranlardaki işletme, fiyat ve veriler örnektir.</span></div>
@@ -1639,8 +1681,8 @@ footer .logo{color:var(--paper)}
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-sm" href="tel:+905443036441"><svg class="ar" aria-hidden="true"><use href="#i-call"/></svg>Ara</a>
-  <a class="btn btn-p btn-sm" data-wa href="https://wa.me/905443036441" target="_blank" rel="noopener"><svg class="ar" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+  <a class="btn btn-sm" href="#paketler">Fiyatlar</a>
+  <a class="btn btn-p btn-sm" href="#iletisim">Başvur</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1661,6 +1703,7 @@ footer .logo{color:var(--paper)}
     <div class="d-guide">
       <ol class="d-steps" id="dSteps" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
       <p class="d-gtxt" id="dGtxt" aria-live="polite"></p>
+      <a class="d-btn sm" id="demoPrices" href="#paketler">Fiyatlar ↓</a>
       <button class="d-btn sm" type="button" id="dGo" hidden></button>
       <button class="d-btn sm" type="button" data-act="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Baştan başlat</button>
     </div>
@@ -2066,6 +2109,7 @@ footer .logo{color:var(--paper)}
     if (tLast && tLast.focus) tLast.focus({ preventScroll: true });
   }
   if (tour){
+    $("#demoPrices").addEventListener("click", closeTour);
     $(".d-x", tour).addEventListener("click", closeTour);
     $(".tour-bg", tour).addEventListener("click", closeTour);
     document.addEventListener("keydown", function(e){
@@ -2565,10 +2609,7 @@ footer .logo{color:var(--paper)}
   if (form){
     var fstatus = $("#formStatus");
     var rules = {
-      biz:    function(v){ return v.length >= 2; },
-      person: function(v){ return v.length >= 2; },
-      tel:    function(v){ var d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 13; },
-      type:   function(v){ return v !== ""; }
+      biz: function(v){ return v.length > 0; }
     };
     var mark = function(input, bad){
       var box = input.closest(".fld");
@@ -2590,8 +2631,9 @@ footer .logo{color:var(--paper)}
       });
       if (first){ fstatus.textContent = "Lütfen işaretli alanları düzelt."; first.focus(); return; }
       var v = function(n){ return form.elements[n].value.trim(); };
-      var text = "Merhaba, Mars Zeka QR masa siparişi sistemi için demo talep etmek istiyorum.\n\n" +
-        "İşletme: " + v("biz") + "\nİlgili kişi: " + v("person") + "\nTelefon: " + v("tel") + "\nİşletme türü: " + v("type") +
+      var choice = form.elements.plan;
+      var text = "Merhaba, Mars Zeka için başvurmak istiyorum.\nİşletme: " + v("biz") +
+        "\nTercihim: " + choice.options[choice.selectedIndex].text +
         (v("msg") ? "\nMesaj: " + v("msg") : "");
       var a = document.createElement("a");
       a.href = WA_BASE + "?text=" + encodeURIComponent(text);
@@ -2601,14 +2643,13 @@ footer .logo{color:var(--paper)}
     });
     $$("[data-plan]").forEach(function(b){
       b.addEventListener("click", function(){
-        var m = form.elements.msg;
-        if (!m.value.trim()) m.value = "İlgilendiğim paket: " + b.getAttribute("data-plan") + ".";
+        form.elements.plan.value = b.dataset.plan;
       });
     });
   }
 
   /* ============ WHATSAPP: hazır mesajla doğrudan yazışma ============ */
-  var WA = WA_BASE + "?text=" + encodeURIComponent("Merhaba, Mars Zeka QR masa siparişi sistemi için demo ve fiyat bilgisi almak istiyorum.");
+  var WA = WA_BASE + "?text=" + encodeURIComponent("Merhaba, Mars Zeka QR masa siparişi sistemi için bilgi almak istiyorum.");
   $$("[data-wa]").forEach(function(a){ a.href = WA; });
 })();
 </script>
